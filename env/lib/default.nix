@@ -40,6 +40,7 @@ lib.makeExtensible (
       )
       [
         ./modules/base.nix
+        ./modules/languages.nix
       ]
   )
   // {

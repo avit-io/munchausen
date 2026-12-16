@@ -33,8 +33,8 @@ fa una shell e un formatter.
 3. **La shell è chiusa.** Chi esporta `LD_LIBRARY_PATH` e simili è rifiutato: cambierebbe le librerie
    a ogni processo, anche a quelli del sistema.
 
-Per ora i pezzi sono due, `withNix` e `withUtils`: c'è la struttura, e gli altri entrano uno alla volta,
-quando sono quelli giusti.
+Per ora i pezzi sono quattro: `withNix`, `withUtils`, `withRacket` e `withElisp`. Gli altri entrano uno
+alla volta, quando sono quelli giusti.
 
 `withCustom (ctx: { shell.buildInputs = [ ctx.pkgs.hello ]; })` è il pezzo che manca.
 

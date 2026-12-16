@@ -27,6 +27,29 @@ al capitolo che lo spiega.
 }))
 #+end_src
 
+* Studiare con un linguaggio di Racket
+
+#+begin_src nix
+(b.withRacket { languages = [ "sicp" ]; })
+#+end_src
+
+Racket è quello completo. =languages= sono pacchetti del [[https://pkgs.racket-lang.org][catalogo]]: si
+installano in =.racket/=, nel progetto, la prima volta che si entra, e serve
+la rete. Poi un file comincia con =#lang sicp=.
+
+* Provare dell'Emacs Lisp
+
+#+begin_src nix
+(b.withElisp { packages = epkgs: [ epkgs.dash ]; })
+#+end_src
+
+=elisp= è un Emacs pulito e senza finestre, e =emacs= resta l'editor di chi
+lavora:
+
+#+begin_src sh
+elisp -l test/shop-test.el -f ert-run-tests-batch-and-exit
+#+end_src
+
 * Mettere in ordine altri file
 
 =formatter= prende i programmi di [[https://github.com/numtide/treefmt-nix][treefmt-nix]]:
