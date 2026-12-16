@@ -58,7 +58,7 @@ più, `mkFlake { shop = "…"; }`, arriva ai pezzi in `ctx.shop`.
 ## I motori
 
 [Ocra](https://github.com/avit-io/ocra), [Sinopia](https://github.com/avit-io/sinopia),
-[Bardo](https://github.com/avit-io/bardo), [Concione](https://github.com/avit-io/concione),
+[Concione](https://github.com/avit-io/concione),
 [Intonaco](https://github.com/avit-io/intonaco), [Brancaleone](https://github.com/avit-io/brancaleone) e
 [Messo](https://github.com/avit-io/messo) stanno qui con versioni che vanno d'accordo: i loro test girano
 con quelle, e il lock ne ha una copia sola. Chi li vuole tutti segue questi:

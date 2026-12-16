@@ -27,7 +27,6 @@ Ognuno sa fare una cosa, e la storia è come stanno insieme.
 |-------------------------------------------------+------------------------------------------------------------------------------------------+---------------------------------------|
 | [[https://avit-io.github.io/sinopia/][Sinopia]]     | script in Emacs Lisp che dicono che cosa faranno prima di farlo, e leggi al posto di esempi | regge il peso: quasi tutti le stanno sopra |
 | [[https://avit-io.github.io/concione/][Concione]]   | porta messaggi ai repository, che rispondono da sé                                       | corre a Vienna e torna con la risposta |
-| [[https://github.com/avit-io/bardo][Bardo]]         | tiene i tipi comuni, e ascolta come li dicono gli altri                                  | sente crescere l'erba                 |
 | [[https://github.com/avit-io/brancaleone][Brancaleone]] | una masnada di cavalieri che giudica il codice                                        | vede il passero sul campanile         |
 | [[https://github.com/avit-io/messo][Messo]]         | un modello locale che agisce solo per mezzo di Concione                                  | muove i mulini senza toccarli         |
 

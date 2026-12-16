@@ -12,7 +12,6 @@ let
   engines = [
     "ocra"
     "sinopia"
-    "bardo"
     "concione"
     "intonaco"
     "brancaleone"

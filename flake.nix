@@ -20,10 +20,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.ocra.follows = "ocra";
     };
-    bardo = {
-      url = "github:avit-io/bardo";
-      inputs.sinopia.follows = "sinopia";
-    };
     concione = {
       url = "github:avit-io/concione";
       inputs.sinopia.follows = "sinopia";
@@ -38,7 +34,6 @@
       url = "github:avit-io/brancaleone";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.concione.follows = "concione";
-      inputs.bardo.follows = "bardo";
     };
     messo = {
       url = "github:avit-io/messo";
