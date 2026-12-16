@@ -189,11 +189,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797411585,
-        "narHash": "sha256-sON70s0UTjxLxaNoBKXRJ7lsO6qlQ1B2XtE6KI8hjeo=",
+        "lastModified": 1797418774,
+        "narHash": "sha256-WN0xqKa18OI4zbQCTHG4i9VnxsdfNacPnqg4yaSvZ5c=",
         "owner": "avit-io",
         "repo": "sinopia",
-        "rev": "eceb0d6d087e75a45f21f3c972045ae5cbf154a1",
+        "rev": "ce52ac8664909667eb039a697f0668e634bec9da",
         "type": "github"
       },
       "original": {
