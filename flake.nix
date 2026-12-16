@@ -48,7 +48,7 @@
 
   # Wiring, and nothing else: each output is from the module that makes it.
   outputs =
-    { nixpkgs, ... }@inputs:
+    { self, nixpkgs, ... }@inputs:
     let
       inherit (nixpkgs) lib;
       systems = [
@@ -75,6 +75,15 @@
       inherit (env) templates;
       inherit (own) devShells formatter;
 
+      # nix build .#site → the book as a site
+      packages = forAll (pkgs: {
+        site = import ./site {
+          inherit pkgs lib;
+          inherit (inputs) ocra;
+          root = ./.;
+        };
+      });
+
       checks = forAll (
         pkgs:
         import ./engines {
@@ -82,6 +91,9 @@
           lockFile = ./flake.lock;
         }
         // env.checks { inherit pkgs; }
+        // {
+          inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) site;
+        }
       );
     };
 }

@@ -1,0 +1,70 @@
+#+title: I compagni
+#+subtitle: I motori, e dove trovarli
+
+Il barone non viaggiava solo. Per strada aveva raccolto un uomo che
+correva così veloce da doversi legare dei pesi alle gambe, uno che sentiva
+crescere l'erba, uno che colpiva un passero sul campanile di Strasburgo,
+uno che sradicava boschi, e uno che soffiando da una narice faceva girare
+sette mulini.
+
+Servirono tutti. A Costantinopoli il barone scommise la testa col Sultano
+che in un'ora avrebbe avuto una bottiglia di Tokaj dalla cantina di Vienna.
+Partì il corridore. A pochi minuti dalla fine non si vedeva ancora:
+l'orecchio si stese a terra, e lo sentì russare sotto una quercia. Il
+tiratore lo vide, e sparò fra i rami; le ghiande gli caddero in faccia e lo
+svegliarono. La bottiglia arrivò all'ultimo momento.
+
+In premio il barone poteva prendere dal tesoro quanto un uomo riesce a
+portare: il forte se lo caricò tutto. Il Sultano mandò la flotta a
+riprenderselo, e quello dei mulini, con le due narici, rispedì la flotta in
+porto e la nave del barone in Italia.
+
+Ognuno sa fare una cosa, e la storia è come stanno insieme.
+
+* La compagnia
+
+| compagno                                        | che cosa sa fare                                                                         | come quello che                       |
+|-------------------------------------------------+------------------------------------------------------------------------------------------+---------------------------------------|
+| [[https://avit-io.github.io/sinopia/][Sinopia]]     | script in Emacs Lisp che dicono che cosa faranno prima di farlo, e leggi al posto di esempi | regge il peso: quasi tutti le stanno sopra |
+| [[https://avit-io.github.io/concione/][Concione]]   | porta messaggi ai repository, che rispondono da sé                                       | corre a Vienna e torna con la risposta |
+| [[https://github.com/avit-io/bardo][Bardo]]         | tiene i tipi comuni, e ascolta come li dicono gli altri                                  | sente crescere l'erba                 |
+| [[https://github.com/avit-io/brancaleone][Brancaleone]] | una masnada di cavalieri che giudica il codice                                        | vede il passero sul campanile         |
+| [[https://github.com/avit-io/messo][Messo]]         | un modello locale che agisce solo per mezzo di Concione                                  | muove i mulini senza toccarli         |
+
+E ciò che un gentiluomo porta con sé in viaggio:
+
+- [[https://avit-io.github.io/ocra/][Ocra]] sono i colori di tutti: editor, terminale, e queste pagine.
+- [[https://avit-io.github.io/intonaco/][Intonaco]] è Emacs già pronto, il tavolo su cui si lavora.
+
+* Come stanno insieme
+
+Ogni motore ha il suo repository, i suoi test e il suo =flake.lock=, e va
+avanti per conto suo. Munchausen dice quali versioni vanno d'accordo:
+
+- ogni motore è qui una volta sola, e chi ne usa un altro usa quello di
+  qui. Un check guarda il lock, e se trova una seconda copia si ferma;
+- i test di ciascuno girano di nuovo, con le versioni di tutti.
+
+Nessun motore sa di munchausen. Il corridore correrebbe anche senza il
+barone; è la scommessa che senza di lui non c'è.
+
+* Portarne uno con sé
+
+Chi ne vuole uno prende quello già provato con gli altri:
+
+#+begin_src nix
+{
+  inputs.munchausen.url = "github:avit-io/munchausen";
+  inputs.concione.follows = "munchausen/concione";
+}
+#+end_src
+
+* I parenti
+
+Non sono della compagnia, ma la conoscono:
+
+- [[https://avit-io.github.io/cartone/][Cartone]] descrive un sistema come parti e fili, e ne ricava le risorse di
+  Kubernetes;
+- [[https://avit-io.github.io/cretto/][Cretto]] mette promesse sulle porte di un cartone, e le misura.
+
+Le altre officine sono su [[https://avit-io.github.io][avit-io.github.io]].

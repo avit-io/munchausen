@@ -18,6 +18,9 @@ ginocchia. Questo repository fa lo stesso: ci si lavora in una shell fatta con l
 }
 ```
 
+Il libro, *Per i capelli*, racconta come si usa e come si fa proprio: è in [libro/](libro/README.org), e
+come sito si costruisce con `nix build .#site`.
+
 Un progetto nuovo: `nix flake init -t github:avit-io/munchausen`, poi `direnv allow`.
 
 ## L'idea
