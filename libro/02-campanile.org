@@ -1,0 +1,60 @@
+#+title: Il cavallo sul campanile
+#+subtitle: Perché il terreno non si muova
+
+In viaggio per la Russia, d'inverno, il barone si fermò di notte in mezzo
+alla neve. Non c'era un villaggio, non c'era un albero. Legò il cavallo a
+una punta che sporgeva dal bianco, e si addormentò lì accanto. La mattina
+si svegliò in un cimitero, al sole. Il cavallo nitriva da qualche parte
+sopra di lui: era appeso alla banderuola del campanile. Nella notte la
+neve si era sciolta, e aveva posato piano il barone a terra.
+
+Il barone aveva legato bene il cavallo. Era il terreno che non era
+terreno.
+
+* La neve
+
+Un ambiente che dice «l'ultima versione» è legato alla neve. Funziona la
+sera, e la mattina è su un campanile senza che nessuno l'abbia toccato.
+
+Qui ogni cosa sta a una versione, scritta nel =flake.lock= del progetto. Si
+muove quando lo si chiede:
+
+#+begin_src sh
+nix flake update munchausen
+#+end_src
+
+Si muove tutta insieme, nixpkgs compreso: il barone, il cavallo e il
+campanile. È un commit come un altro, si legge, si prova e, se serve, si
+torna indietro.
+
+* La shell è chiusa
+
+C'è una neve più sottile. Una shell che esporta =LD_LIBRARY_PATH= cambia le
+librerie a ogni programma che ci gira, anche a quelli del sistema, che ne
+vogliono altre. Va bene per mesi, fino all'aggiornamento della macchina.
+
+Munchausen la rifiuta, mentre valuta:
+
+#+begin_example
+error: munchausen: the shell would export LD_PRELOAD: wrap the one program that needs it.
+#+end_example
+
+Il rimedio è nella frase: chi ne ha bisogno se la porta dentro, da solo.
+
+* Un refuso è un errore
+
+Il barone, a una domanda scomoda, cambiava storia. Una libreria fa di
+peggio: tace. Chi scrive =shell.packages= invece di =shell.buildInputs= si
+aspetta un programma e non trova niente, nemmeno un errore. Qui lo trova:
+
+#+begin_example
+error: munchausen: a feature has keys that are not known: shell.packages.
+Known: caps aliases formatter packages shell; in shell: buildInputs nativeBuildInputs inputsFrom hardeningDisable env localShellHook venv.
+#+end_example
+
+* Di chi fidarsi
+
+Una cosa sola è della macchina e non del progetto: le autorità di cui ci si
+fida in rete. Se la macchina ha il suo elenco, in
+=/etc/ssl/certs/ca-bundle.crt=, la shell usa quello. Dietro un proxy che
+apre il traffico è la differenza fra lavorare e non lavorare.

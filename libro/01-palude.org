@@ -1,0 +1,70 @@
+#+title: La palude
+#+subtitle: Il primo ambiente
+
+Il barone, nel fango, non chiese aiuto a nessuno. Anche un progetto
+dovrebbe poter dire: per lavorarmi basta avermi.
+
+* Un progetto nuovo
+
+Serve [[https://nixos.org][Nix]], con i flake. In una cartella vuota, che sia un repository di git:
+
+#+begin_src sh
+nix flake init -t github:avit-io/munchausen
+git add .
+nix develop
+#+end_src
+
+Con [[https://direnv.net][direnv]] l'ultima riga è =direnv allow=, una volta sola: poi la shell c'è
+quando si entra nella cartella, e non c'è più quando si esce.
+
+* Che cosa c'è scritto
+
+#+begin_src nix
+{
+  description = "A project";
+
+  inputs.munchausen.url = "github:avit-io/munchausen";
+
+  outputs =
+    { munchausen, ... }:
+    munchausen.lib.env.mkFlake { } (
+      { b, lib, ... }:
+      lib.pipe b.empty [
+        (b.withNix { })
+        (b.withUtils { })
+      ]
+    );
+}
+#+end_src
+
+Si legge dall'alto: si parte da niente, =b.empty=, e si aggiunge un pezzo
+per volta. =b= è la libreria. Accanto a lei, se servono, arrivano =pkgs=,
+=system= e =lib=.
+
+=mkFlake= ne fa due cose, per ogni sistema: una shell, =nix develop=, e un
+formatter, =nix fmt=. Un pezzo che porta un linguaggio porta anche chi ne
+mette in ordine i file, e i due non si possono dimenticare l'uno
+dell'altro.
+
+* Un pezzo
+
+Un pezzo è una funzione che dice che cosa porta:
+
+#+begin_src nix
+ctx: {
+  caps.shop = true;                       # come si chiama, per gli altri
+  shell.buildInputs = [ ctx.pkgs.hello ]; # che cosa mette nella shell
+  shell.env.SHOP_ENV = "staging";         # le variabili
+  aliases.hi = "hello --greeting ciao";   # un comando
+}
+#+end_src
+
+Per metterlo nella lista c'è =withCustom=, ed è la via più corta per ciò
+che manca:
+
+#+begin_src nix
+(b.withCustom (ctx: { shell.buildInputs = [ ctx.pkgs.hello ]; }))
+#+end_src
+
+Un alias diventa un comando vero, quindi c'è anche con direnv, dove gli
+alias della shell si perdono.

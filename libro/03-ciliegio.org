@@ -1,0 +1,92 @@
+#+title: Il cervo col ciliegio
+#+subtitle: Farlo proprio
+
+Il barone incontrò un cervo magnifico quando aveva finito le pallottole.
+Caricò il fucile con i noccioli delle ciliegie che stava mangiando, sparò e
+lo prese in fronte; il cervo barcollò e scappò. Un anno o due dopo, nello
+stesso bosco, vide venire un cervo con un ciliegio alto tre metri fra le
+corna, carico di frutti. Quella volta ebbe, con un colpo solo, l'arrosto e
+la salsa.
+
+Il cervo è rimasto un cervo, e il ciliegio è del barone.
+
+* Innestare
+
+Munchausen dà il meccanismo e non sa di chi è. Le abitudini le mette chi
+lo usa, e per metterle non serve una copia: =lib.env= è un insieme che si
+estende.
+
+#+begin_src nix
+lib.env = munchausen.lib.env.extend (final: prev: {
+  # Un default cambiato: qui httpie non lo usa nessuno.
+  withUtils = args: prev.withUtils ({ includeHttp = false; } // args);
+
+  # Un pezzo nuovo.
+  withShop = { env ? "staging" }: final.register (ctx: {
+    caps.shop = true;
+    shell.buildInputs = [ ctx.pkgs.hello ];
+    shell.env.SHOP_ENV = env;
+  });
+});
+#+end_src
+
+=prev= è la libreria com'era, =final= come sarà alla fine. Si cambia un
+pezzo chiamando quello di prima, e chi scrive un progetto può ancora dire
+il contrario, perché le sue parole, =args=, vengono per ultime.
+
+* Il flake di una squadra
+
+Una squadra mette quell'estensione in un flake suo, e i suoi progetti
+nominano quello:
+
+#+begin_src nix
+{
+  inputs.ours.url = "git+https://git.example/ours";
+
+  outputs = { ours, ... }:
+    ours.lib.env.mkFlake { } ({ b, lib, ... }:
+      lib.pipe b.empty [
+        (b.withNix { })
+        (b.withUtils { })               # senza httpie
+        (b.withShop { env = "prod"; })
+      ]);
+}
+#+end_src
+
+Il progetto non sa che sotto c'è un cervo. Le versioni seguono la stessa
+strada: quando la squadra aggiorna munchausen nel suo flake, i progetti se
+ne accorgono solo quando aggiornano la squadra.
+
+* Vedersi
+
+Due pezzi possono volere la stessa cosa. =ctx.hasCap= dice se qualcuno la
+porta già, in qualunque ordine siano scritti:
+
+#+begin_src nix
+withCourier = { }: final.register (ctx: {
+  caps.courier = true;
+  shell.buildInputs = [ ctx.pkgs.curl ]
+    ++ lib.optional (!ctx.hasCap "shop") ctx.pkgs.hello;
+});
+#+end_src
+
+Le =caps= di un pezzo, però, non possono dipendere da quelle di un altro:
+nessuno dei due potrebbe parlare per primo.
+
+* Dire qualcosa a tutti
+
+Ciò che =mkFlake= riceve e non conosce lo passa ai pezzi, in =ctx=:
+
+#+begin_src nix
+ours.lib.env.mkFlake { region = "north"; } (…)   # in ogni pezzo, ctx.region
+#+end_src
+
+* Che cosa va dove
+
+Una domanda basta quasi sempre: /lo direbbe anche un'altra squadra?/
+
+| se è                                             | sta                       |
+|--------------------------------------------------+---------------------------|
+| un meccanismo, che chiunque userebbe uguale      | in munchausen             |
+| un'abitudine, un nome, un indirizzo, una regola  | nel flake della squadra   |
+| una cosa di un progetto solo                     | nel progetto, =withCustom= |

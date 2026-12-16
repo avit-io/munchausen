@@ -1,0 +1,73 @@
+#+title: La guida
+#+subtitle: Che cosa scrivere, caso per caso
+
+I capitoli dicono perché; qui si dice che cosa scrivere. Ogni caso rimanda
+al capitolo che lo spiega.
+
+* Cominciare un progetto
+
+=nix flake init -t github:avit-io/munchausen=, =git add .=, e =nix develop= o
+=direnv allow= (capitolo 1).
+
+* Un programma che nessun pezzo porta
+
+#+begin_src nix
+(b.withCustom (ctx: { shell.buildInputs = [ ctx.pkgs.hello ]; }))
+#+end_src
+
+(capitolo 1).
+
+* Una variabile, un comando, qualcosa da fare entrando
+
+#+begin_src nix
+(b.withCustom (ctx: {
+  shell.env.SHOP_ENV = "staging";
+  aliases.hi = "hello --greeting ciao";
+  shell.localShellHook = "mkdir -p .cache";
+}))
+#+end_src
+
+* Mettere in ordine altri file
+
+=formatter= prende i programmi di [[https://github.com/numtide/treefmt-nix][treefmt-nix]]:
+
+#+begin_src nix
+(b.withCustom (_: { formatter.prettier.enable = true; }))
+#+end_src
+
+Poi =nix fmt=; in una CI, =nix fmt -- --ci= fallisce se qualcosa non è in
+ordine.
+
+* Pacchetti di un altro nixpkgs
+
+#+begin_src nix
+munchausen.lib.env.mkFlake { inherit nixpkgs; } (…)
+#+end_src
+
+È l'eccezione: da lì le versioni non sono più quelle provate insieme
+(capitolo 2).
+
+* Meno sistemi, o altri output
+
+=mkFlake { systems = [ "x86_64-linux" ]; }=. Ciò che =mkFlake= dà è un
+insieme, e gli altri output si aggiungono con =//=:
+
+#+begin_src nix
+munchausen.lib.env.mkFlake { } (…) // { templates = { … }; }
+#+end_src
+
+* Un default per tutta la squadra, un pezzo nuovo
+
+=lib.env.extend=, in un flake della squadra (capitolo 3).
+
+* Aggiornare
+
+=nix flake update munchausen=, e si prova (capitolo 2).
+
+* Un errore che comincia con munchausen
+
+| dice                     | che cosa fare                                                         |
+|--------------------------+-----------------------------------------------------------------------|
+| =keys that are not known= | un refuso: accanto ci sono le chiavi buone                            |
+| =would export=           | la variabile va nel programma che la vuole, con un wrapper            |
+| =cannot depend on hasCap= | le =caps= di un pezzo si dicono senza chiedere quelle degli altri       |

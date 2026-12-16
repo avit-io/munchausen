@@ -1,0 +1,61 @@
+#+title: Per i capelli
+#+subtitle: Munchausen: ambienti che si compongono, e i motori di avit-io provati insieme
+
+Una volta il barone di Münchhausen volle saltare una palude a cavallo. A
+mezz'aria capì di aver preso poca rincorsa, si voltò (a mezz'aria) e tornò
+indietro a prenderne di più. Saltò di nuovo, e di nuovo fu troppo corto:
+cadde nel fango fino al collo. Sarebbe morto lì, dice, se con la forza del
+proprio braccio non si fosse preso per il codino e non si fosse tirato
+fuori, lui e il cavallo, che teneva stretto fra le ginocchia.
+
+È una bugia, ed è famosa perché tutti sanno che cosa le manca: un punto
+d'appoggio. Chi scrive programmi però quella palude la conosce. Per
+lavorare a un progetto servono gli attrezzi; per avere gli attrezzi serve
+una macchina già fatta; e la macchina l'ha fatta, a mano, qualcuno che non
+si ricorda come.
+
+Munchausen è il codino. Un repository dice da sé con che cosa ci si
+lavora, e chi lo apre si trova l'ambiente intorno. Anche questo: ci si
+lavora in una shell fatta con la libreria che offre.
+
+* Un'idea sola
+
+#+begin_quote
+Una shell è una lista di pezzi. Ogni pezzo dice che cosa porta, e può
+vedere che cosa portano gli altri.
+#+end_quote
+
+Ne discendono tre cose.
+
+1. *Si compone.* Un progetto prende i pezzi che gli servono, e non copia
+   l'ambiente di un altro progetto per poi cambiarlo.
+2. *Si fa proprio senza un fork.* La libreria non sa di chi è. Chi la usa
+   cambia un default o aggiunge un pezzo, e i suoi progetti vedono quella.
+3. *Si può contraddire.* Il barone giurava sul suo onore; qui ciò che si
+   promette è un test, e se non è vero non passa.
+
+* I capitoli
+
+1. [[file:01-palude.org][La palude]]: il primo ambiente.
+2. [[file:02-campanile.org][Il cavallo sul campanile]]: perché il terreno non si muova.
+3. [[file:03-ciliegio.org][Il cervo col ciliegio]]: farlo proprio.
+4. [[file:04-compagni.org][I compagni]]: i motori, e dove trovarli.
+
+* La guida
+
+[[file:guida.org][La guida]] non è un capitolo e non ha numero. I capitoli dicono perché; la
+guida dice che cosa scrivere, caso per caso.
+
+* A che punto è
+
+C'è la struttura, e due pezzi: =withNix= e =withUtils=. I linguaggi e gli
+strumenti entrano uno alla volta, quando sono quelli giusti.
+
+* Il barone vero
+
+Hieronymus von Münchhausen è esistito: nacque a Bodenwerder nel 1720,
+servì in Russia, e a casa raccontava storie agli ospiti. Nel 1785 Rudolf
+Erich Raspe ne fece un libro, in inglese e senza firmarlo; l'anno dopo
+Gottfried August Bürger lo tradusse in tedesco e ne aggiunse altre, fra
+cui la palude. Il barone non la prese bene. Da allora il suo nome si
+scrive in molti modi, e qui ha perso un'acca e la dieresi.
