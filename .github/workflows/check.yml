@@ -24,6 +24,7 @@ jobs:
         run: |
           nix develop --no-update-lock-file --command bash -euxc '
             jq --version
+            elisp --eval "(princ emacs-version)"
           '
       - name: The files are formatted
         run: nix fmt --no-update-lock-file -- --ci

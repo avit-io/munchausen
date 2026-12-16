@@ -48,8 +48,9 @@ guida dice che cosa scrivere, caso per caso.
 
 * A che punto è
 
-C'è la struttura, e due pezzi: =withNix= e =withUtils=. I linguaggi e gli
-strumenti entrano uno alla volta, quando sono quelli giusti.
+C'è la struttura, e quattro pezzi: =withNix=, =withUtils=, =withRacket= e
+=withElisp=. Gli altri linguaggi e gli strumenti entrano uno alla volta,
+quando sono quelli giusti.
 
 * Il barone vero
 

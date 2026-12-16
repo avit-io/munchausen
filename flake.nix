@@ -61,6 +61,7 @@
         lib.pipe b.empty [
           (b.withNix { })
           (b.withUtils { })
+          (b.withElisp { })
         ]
       );
     in
