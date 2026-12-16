@@ -1,0 +1,10 @@
+# Nix
+result
+result/
+.direnv
+.gopath
+
+# File d'ambiente sensibili
+.env
+.env.local
+.env.*.local

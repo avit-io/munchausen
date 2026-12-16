@@ -1,0 +1,34 @@
+# On a Linux that is not ours: the checks, at the revisions flake.lock names, and then the
+# environment itself, entered, with its tools run.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+      - name: nix flake check
+        run: nix flake check --no-update-lock-file -L
+      - name: The shell of this repository, entered
+        run: |
+          nix develop --no-update-lock-file --command bash -euxc '
+            jq --version
+          '
+      - name: The files are formatted
+        run: nix fmt --no-update-lock-file -- --ci
+      - name: A project from the template, entered
+        run: |
+          mkdir "$RUNNER_TEMP/project" && cd "$RUNNER_TEMP/project"
+          nix flake init -t "$GITHUB_WORKSPACE"
+          nix develop --override-input munchausen "$GITHUB_WORKSPACE" --command jq --version
