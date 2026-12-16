@@ -1,35 +1,7 @@
 {
   "nodes": {
-    "bardo": {
-      "inputs": {
-        "nixpkgs": [
-          "bardo",
-          "sinopia",
-          "nixpkgs"
-        ],
-        "sinopia": [
-          "sinopia"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797411607,
-        "narHash": "sha256-uiHzWxBjP1w6dNxkp+eJFMUmuk1sTdXAx+0fTZfRm6s=",
-        "owner": "avit-io",
-        "repo": "bardo",
-        "rev": "cf5fa61114e3913a03165f2392d5b40278a0b741",
-        "type": "github"
-      },
-      "original": {
-        "owner": "avit-io",
-        "repo": "bardo",
-        "type": "github"
-      }
-    },
     "brancaleone": {
       "inputs": {
-        "bardo": [
-          "bardo"
-        ],
         "concione": [
           "concione"
         ],
@@ -38,11 +10,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797411976,
-        "narHash": "sha256-tSakPzCoSV5yVndoZqBJfdkladLFNHx+XboK0Uylv4s=",
+        "lastModified": 1797428364,
+        "narHash": "sha256-l/6qk7N5Fbc1mBo5NeUlm5jc2ivPCBYFhCp9Dn0jrnw=",
         "owner": "avit-io",
         "repo": "brancaleone",
-        "rev": "efda457423ee2168d8cbe2a8ac946adabd45112c",
+        "rev": "e5b819fe5068d99d16f1ef7afefe623d388536a3",
         "type": "github"
       },
       "original": {
@@ -168,7 +140,6 @@
     },
     "root": {
       "inputs": {
-        "bardo": "bardo",
         "brancaleone": "brancaleone",
         "concione": "concione",
         "intonaco": "intonaco",
