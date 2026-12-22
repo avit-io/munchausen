@@ -73,10 +73,9 @@
 
       # nix build .#site → the book as a site
       packages = forAll (pkgs: {
-        site = import ./site {
-          inherit pkgs lib;
-          inherit (inputs) ocra;
-          root = ./.;
+        site = inputs.ocra.lib.libro pkgs {
+          name = "munchausen";
+          src = ./libro;
         };
       });
 

@@ -1,5 +1,6 @@
 #+title: Per i capelli
 #+subtitle: Munchausen: ambienti che si compongono, e i motori di avit-io provati insieme
+#+repository: https://github.com/avit-io/munchausen
 
 Una volta il barone di Münchhausen volle saltare una palude a cavallo. A
 mezz'aria capì di aver preso poca rincorsa, si voltò (a mezz'aria) e tornò
