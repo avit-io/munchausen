@@ -125,11 +125,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797308665,
-        "narHash": "sha256-8rqHCVnGLNFvG4N/aFOUcc89lbG1A+q7TKdDlz6MOgY=",
+        "lastModified": 1797934350,
+        "narHash": "sha256-1AW3otIb52mJWVLldhJ59oeJGyJQW7Hg0TngPHewU+c=",
         "owner": "avit-io",
         "repo": "ocra",
-        "rev": "43db33fc614068b871dad691e226ed38a0e37712",
+        "rev": "54635c634784ea239a3b1cafae9580ac8d73c122",
         "type": "github"
       },
       "original": {
